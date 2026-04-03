@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Gallery - Raka Azkalu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --cream: #faf1e6;
+    --white: #ffffff;
+    --accent: #c6a969;
+    --text: #1f1f1f;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Inter", sans-serif;
+    background: var(--cream);
+    color: var(--text);
+  }
+
+  /* Navbar */
+  header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  }
+  .logo {
+    font-family: "Playfair Display", serif;
+    font-size: 24px;
+    font-weight: 700;
+  }
+  nav {
+    display: flex;
+    gap: 30px;
+  }
+  nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 500;
+    position: relative;
+  }
+  nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    transition: 0.3s;
+  }
+  nav a:hover {
+    color: var(--accent);
+  }
+  nav a:hover::after {
+    width: 100%;
+  }
+
+  /* Section */
+  .section {
+    max-width: 1300px;
+    margin: 120px auto 80px;
+    padding: 0 25px;
+  }
+  .section h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 42px;
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  /* Video Section */
+  .video-section {
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+  }
+  .video-title {
+    font-family: "Playfair Display", serif;
+    font-size: 28px;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+  }
+  .video-container {
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 20px;
+    border: 4px solid var(--accent);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .video-container video {
+    width: 100%;
+    border-radius: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+  }
+  .video-container video:hover {
+    transform: scale(1.02);
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+  }
+  .video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    background: rgba(0, 0, 0, 0.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 70px;
+    color: white;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    cursor: pointer;
+    user-select: none;
+  }
+  .video-container:hover .video-overlay {
+    opacity: 1;
+  }
+
+  /* Gallery Grid Masonry */
+  .gallery-grid {
+    column-count: 3;
+    column-gap: 25px;
+  }
+  .gallery-item {
+    display: inline-block;
+    width: 100%;
+    margin-bottom: 25px;
+    overflow: hidden;
+    border-radius: 20px;
+    cursor: pointer;
+    position: relative;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+  }
+  .gallery-item img {
+    width: 100%;
+    display: block;
+    border-radius: 20px;
+    transition: transform 0.5s ease;
+  }
+  .gallery-item:hover img {
+    transform: scale(1.08);
+  }
+  .gallery-item:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.35);
+  }
+  .gallery-item::before {
+    content: "View Photo";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 16px;
+    letter-spacing: 1px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 2;
+  }
+  .gallery-item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .gallery-item:hover::before,
+  .gallery-item:hover::after {
+    opacity: 1;
+  }
+
+  /* Hide broken images */
+  .gallery-item img:not([src]) {
+    display: none;
+  }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 3000;
+  }
+  .lightbox.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .lightbox img {
+    width: 100vw;
+    height: 100vh;
+    object-fit: contain;
+    transition: 0.3s ease;
+    border-radius: 10px;
+  }
+
+  /* Arrows & Close */
+  .arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 50px;
+    color: white;
+    cursor: pointer;
+    padding: 25px;
+    user-select: none;
+  }
+  .arrow.left {
+    left: 30px;
+  }
+  .arrow.right {
+    right: 30px;
+  }
+  .close {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    font-size: 50px;
+    color: white;
+    cursor: pointer;
+  }
+
+  /* Scroll animation */
+  [data-animate] {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  [data-animate].active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Responsive */
+  @media (max-width: 992px) {
+    .gallery-grid {
+      column-count: 2;
+    }
+  }
+  @media (max-width: 768px) {
+    nav {
+      display: none;
+    }
+    .gallery-grid {
+      column-count: 1;
+    }
+    .video-container {
+      max-width: 100%;
+      border-radius: 0;
+      border: none;
+      box-shadow: none;
+    }
+  }
+</style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">Raka Azkalu</div>
+    <nav>
+      <a href="index.html">Profile</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="section">
+    <h2 data-animate>Featured Video & Photo Gallery</h2>
+
+    <!-- Video -->
+    <div class="video-section" data-animate>
+      <div class="video-title">Featured Video</div>
+      <div class="video-container">
+        <video id="featuredVideo" autoplay muted loop playsinline>
+          <source src="video_1.mp4" type="video/mp4" />
+          Browser kamu tidak mendukung video.
+        </video>
+        <div class="video-overlay" title="Play/Pause">▶</div>
+      </div>
+    </div>
+
+    <!-- Gallery -->
+    <div class="gallery-grid" data-animate>
+      <div class="gallery-item" data-animate><img src="foto_(1).jpg" alt="Foto 1" onerror="this.style.display='none'"/></div>
+      <div class="gallery-item" data-animate><img src="foto_(2).jpg" alt="Foto 2" onerror="this.style.display='none'"/></div>
+      <div class="gallery-item" data-animate><img src="foto_(3).jpg" alt="Foto 3" onerror="this.style.display='none'"/></div>
+      <div class="gallery-item" data-animate><img src="foto_(4).jpeg" alt="Foto 4" onerror="this.style.display='none'"/></div>
+      <div class="gallery-item" data-animate><img src="foto_(5).jpeg" alt="Foto 5" onerror="this.style.display='none'"/></div>
+      <div class="gallery-item" data-animate><img src="foto_(6).jpeg" alt="Foto 6" onerror="this.style.display='none'"/></div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <span class="close" onclick="closeLightbox()" role="button" aria-label="Close lightbox">×</span>
+    <span class="arrow left" onclick="prevImage()" role="button" aria-label="Previous image">❮</span>
+    <img id="lightbox-img" alt="Gallery enlarged view" />
+    <span class="arrow right" onclick="nextImage()" role="button" aria-label="Next image">❯</span>
+  </div>
+
+  <script>
+    // Video play/pause overlay toggle
+    const video = document.getElementById("featuredVideo");
+    const overlay = document.querySelector(".video-overlay");
+
+    overlay.addEventListener("click", () => {
+      if (video.paused) {
+        video.play();
+        overlay.style.opacity = 0;
+      } else {
+        video.pause();
+        overlay.style.opacity = 1;
+      }
+    });
+
+    // Lightbox functionality
+    const images = document.querySelectorAll(".gallery-item img");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    let currentIndex = 0;
+
+    images.forEach((img, index) => {
+      img.addEventListener("click", () => {
+        currentIndex = index;
+        lightboxImg.src = img.src;
+        lightbox.classList.add("show");
+      });
+
+      // Hide broken images on load error
+      img.addEventListener("error", () => {
+        img.style.display = "none";
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove("show");
+      lightboxImg.src = "";
+    }
+    function nextImage() {
+      do {
+        currentIndex++;
+        if (currentIndex >= images.length) currentIndex = 0;
+      } while (images[currentIndex].style.display === "none");
+      lightboxImg.src = images[currentIndex].src;
+    }
+    function prevImage() {
+      do {
+        currentIndex--;
+        if (currentIndex < 0) currentIndex = images.length - 1;
+      } while (images[currentIndex].style.display === "none");
+      lightboxImg.src = images[currentIndex].src;
+    }
+
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox.classList.contains("show")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowRight") nextImage();
+      if (e.key === "ArrowLeft") prevImage();
+    });
+
+    // Scroll animations
+    const scrollElems = document.querySelectorAll("[data-animate]");
+    const elementInView = (el, offset = 100) =>
+      el.getBoundingClientRect().top <= window.innerHeight - offset;
+    const displayScrollElement = (el) => el.classList.add("active");
+    const hideScrollElement = (el) => el.classList.remove("active");
+    const handleScrollAnimation = () =>
+      scrollElems.forEach((el) =>
+        elementInView(el, 80) ? displayScrollElement(el) : hideScrollElement(el)
+      );
+    window.addEventListener("scroll", handleScrollAnimation);
+    handleScrollAnimation();
+  </script>
+</body>
+</html>

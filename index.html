@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Raka Azkalu - Profile</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+:root {
+  --cream: #faf1e6;
+  --white: #ffffff;
+  --accent: #c6a969;
+  --text: #1f1f1f;
+  --muted: #777;
+}
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+body {
+  font-family:'Inter',sans-serif;
+  background:var(--cream);
+  color:var(--text);
+  line-height:1.6;
+}
+
+/* NAVBAR */
+header {
+  position:fixed;
+  width:100%;
+  padding:25px 50px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(255,255,255,0.85);
+  backdrop-filter:blur(10px);
+  z-index:1000;
+  border-bottom:1px solid rgba(0,0,0,0.05);
+}
+.logo {
+  font-family:'Playfair Display',serif;
+  font-size:22px;
+  font-weight:700;
+}
+nav {
+  display:flex;
+  gap:30px;
+}
+nav a {
+  text-decoration:none;
+  color:var(--text);
+  font-weight:500;
+  position:relative;
+}
+nav a::after {
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-4px;
+  width:0%;
+  height:2px;
+  background:var(--accent);
+  transition:0.3s;
+}
+nav a:hover::after {
+  width:100%;
+}
+
+/* HAMBURGER */
+/* HAMBURGER */
+.hamburger {
+  display:none;
+  flex-direction:column;
+  gap:6px;
+  cursor:pointer;
+  z-index:1100;
+}
+
+.hamburger span {
+  width:28px;
+  height:2px;
+  background:var(--text);
+  transition: all 0.4s ease;
+}
+
+/* Animasi jadi X */
+.hamburger.active span:nth-child(1){
+  transform: rotate(45deg) translate(5px,5px);
+}
+.hamburger.active span:nth-child(2){
+  opacity:0;
+}
+.hamburger.active span:nth-child(3){
+  transform: rotate(-45deg) translate(6px,-6px);
+}
+
+/* MOBILE NAV */
+.mobile-nav {
+  position:absolute;
+  top:90px;
+  right:30px;
+  background:rgba(255,255,255,0.95);
+  backdrop-filter:blur(12px);
+  padding:25px 30px;
+  border-radius:20px;
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+  box-shadow:0 25px 60px rgba(0,0,0,0.15);
+
+  opacity:0;
+  transform: translateY(-20px);
+  pointer-events:none;
+  transition: all 0.4s ease;
+}
+
+.mobile-nav a{
+  text-decoration:none;
+  color:var(--text);
+  font-weight:500;
+  transition: all 0.3s ease;
+}
+
+.mobile-nav a:hover{
+  color:var(--accent);
+  transform: translateX(5px);
+}
+
+/* Active state */
+.mobile-nav.show{
+  opacity:1;
+  transform: translateY(0);
+  pointer-events:auto;
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background: url('foto_beranda.jpg') center/cover no-repeat;
+}
+.hero-overlay {
+  position:absolute;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: rgba(250,241,230,0.65);
+  z-index:1;
+}
+.hero-content {
+  position:relative;
+  z-index:2;
+  max-width:900px;
+  padding:0 20px;
+}
+.hero-content h1 {
+  font-family:'Playfair Display',serif;
+  font-size:56px;
+  margin-bottom:15px;
+}
+.hero-content h1 span {
+  color:var(--accent);
+}
+.hero-content p {
+  margin:0 auto 40px;
+  font-size:20px;
+  color:#555;
+  max-width:600px;
+}
+.btn {
+  margin:0 10px;
+  padding:14px 36px;
+  border-radius:50px;
+  border:1.5px solid var(--accent);
+  background:transparent;
+  cursor:pointer;
+  transition:0.3s;
+  font-weight:600;
+  text-decoration:none;
+  color:#333;
+  display:inline-block;
+}
+.btn:hover {
+  background: var(--accent);
+  color: white;
+}
+
+/* ABOUT */
+#about {
+  background:var(--white);
+  border-radius:25px;
+  padding:100px 40px;
+  max-width:1000px;
+  margin:60px auto;
+}
+#about h2 {
+  font-family:'Playfair Display',serif;
+  font-size:36px;
+  margin-bottom:40px;
+  text-align:center;
+}
+#about-content {
+  display:flex;
+  flex-wrap:wrap;
+  gap:40px;
+  align-items:center;
+  justify-content:center;
+}
+#about-content img {
+  flex:1;
+  min-width:250px;
+  border-radius:20px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.1);
+  max-width:400px;
+}
+#about-text {
+  flex:2;
+  min-width:250px;
+}
+#about-text p {
+  font-size:18px;
+  margin-bottom:20px;
+}
+#about-text p.muted {
+  font-size:16px;
+  color:var(--muted);
+}
+
+/* SECTION ALT */
+.section-alt {
+  background:var(--white);
+  border-radius:25px;
+  padding:80px 40px;
+  max-width:1000px;
+  margin:40px auto;
+  display:flex;
+  align-items:center;
+  gap:40px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.05);
+}
+.section-alt.reverse {
+  flex-direction:row-reverse;
+}
+.section-alt img {
+  flex:1;
+  min-width:250px;
+  max-width:400px;
+  border-radius:20px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.1);
+}
+.section-alt .text {
+  flex:2;
+}
+.section-alt h3 {
+  font-family:'Playfair Display',serif;
+  font-size:32px;
+  margin-bottom:25px;
+}
+
+/* FOOTER */
+footer {
+  padding:60px 40px;
+  background:var(--white);
+  border-radius:25px 25px 0 0;
+  margin-top:80px;
+  text-align:center;
+}
+footer .footer-container {
+  max-width:1000px;
+  margin:0 auto;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:40px;
+}
+footer .contact-info, footer .socials {
+  flex:1;
+  min-width:250px;
+  text-align:left;
+}
+footer h4 {
+  font-family:'Playfair Display',serif;
+  font-size:22px;
+  margin-bottom:20px;
+}
+footer a {
+  text-decoration:none;
+  color:var(--muted);
+  display:block;
+  margin-bottom:10px;
+}
+footer a:hover {
+  color:var(--accent);
+}
+
+/* RESPONSIVE */
+@media(max-width:992px) {
+  #about-content, .section-alt {
+    flex-direction:column;
+    text-align:center;
+  }
+}
+@media(max-width:768px){
+  .hamburger { display:flex; }
+  nav { display:none; }
+}
+/* ========================= */
+/* FADE IN EFFECT */
+/* ========================= */
+.fade-in {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.9s ease;
+}
+
+.fade-in.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========================= */
+/* TYPING CURSOR */
+/* ========================= */
+.typing-cursor::after {
+  content: "|";
+  margin-left:5px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50%, 100% { opacity:1; }
+  25%, 75% { opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Raka Azkalu</div>
+  <nav>
+    <a href="index.html">Profile</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+
+  <div class="mobile-nav" id="mobileMenu">
+    <a href="index.html">Profile</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1>Membangun Produk Digital yang <span>Bersih & Elegan</span></h1>
+    <p>Selamat datang di portfolio saya. Lihat karya dan pengalaman saya melalui menu di atas.</p>
+    <a class="btn" href="gallery.html">Lihat Gallery</a>
+    <a class="btn" href="portfolio.html">Lihat Portfolio</a>
+  </div>
+</section>
+
+<section id="about" class="fade-in">
+  <h2>Tentang Saya</h2>
+  <div id="about-content">
+    <img src="foto_utama.jpg" alt="Foto Saya">
+    <div id="about-text">
+      <p>Hai semua! Saya Raka Azkalu, Saya lahir di Kota Bogor dan menempuh pendidikan di SMKN 3 Bogor, 
+        tempat saya mulai mengembangkan minat serta keterampilan di bidang kreatif dan teknologi. 
+        Lingkungan belajar yang dinamis membentuk saya menjadi pribadi yang disiplin, adaptif, dan memiliki semangat untuk terus berkembang.</p>
+      <a class="btn" href="contact.html">Hubungi Saya</a>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt reverse fade-in">
+  <img src="foto_2_fotografi.jpg">
+  <div class="text">
+    <h3>Fotografi</h3>
+    <p>Saya memiliki ketertarikan besar pada fotografi. Bagi saya, fotografi bukan sekadar mengambil gambar, tetapi tentang menangkap cerita, emosi, dan momen yang memiliki makna. Saya menikmati proses mengabadikan detail-detail kecil yang sering terlewat, lalu mengubahnya menjadi karya visual yang mampu menyampaikan pesan dan suasana.</p>
+  </div>
+</section>
+
+<section class="section-alt fade-in">
+  <img src="foto_3_petualangan.jpg">
+  <div class="text">
+    <h3>Berpetualang</h3>
+    <p>Selain fotografi, saya juga memiliki passion dalam mendaki gunung. Melalui kegiatan ini, saya belajar tentang ketekunan, perencanaan, serta menghargai setiap proses dalam mencapai tujuan. Setiap perjalanan memberikan pengalaman dan perspektif baru yang turut memperkaya cara saya melihat dan mengapresiasi kehidupan.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-container">
+    <div class="contact-info">
+      <h4>Kontak</h4>
+      <a href="mailto:ramadhanraka014@gmail.com">ramadhanraka014@gmail.com</a>
+      <a href="tel:+62895355325111">+62 895-3553-25111</a>
+      <p>Bogor, Indonesia</p>
+    </div>
+    <div class="socials">
+      <h4>Sosial Media</h4>
+      <a href="contact.html">Lihat Semua Sosial Media</a>
+    </div>
+  </div>
+  <p style="margin-top:30px;font-size:14px;color:var(--muted);">
+    © 2026 Raka Azkalu - All Rights Reserved
+  </p>
+</footer>
+
+<script>
+function toggleMenu(){
+  const menu = document.getElementById("mobileMenu");
+  const burger = document.querySelector(".hamburger");
+
+  menu.classList.toggle("show");
+  burger.classList.toggle("active");
+}
+/* ========================= */
+/* FADE IN ON SCROLL */
+/* ========================= */
+const faders = document.querySelectorAll('.fade-in');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+    }
+  });
+},{
+  threshold: 0.2
+});
+
+faders.forEach(section => {
+  observer.observe(section);
+});
+
+/* ========================= */
+/* TYPING EFFECT */
+/* ========================= */
+const heroTitle = document.querySelector(".hero-content h1");
+const originalText = heroTitle.innerText;
+heroTitle.innerText = "";
+heroTitle.classList.add("typing-cursor");
+
+let i = 0;
+function typingEffect(){
+  if(i < originalText.length){
+    heroTitle.innerText += originalText.charAt(i);
+    i++;
+    setTimeout(typingEffect, 40);
+  }
+}
+
+window.addEventListener("load", typingEffect);
+</script>
+
+</body>
+</html>
